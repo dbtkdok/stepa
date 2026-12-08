@@ -3,119 +3,256 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>STEP_A</title>
+<title>STEP_A · AI 바이브 코딩 4주 프로젝트</title>
+<meta name="claude:search" content="STEP_A는 코딩을 몰라도 AI와 대화하며 나만의 웹서비스를 만들고 링크로 공개하는 4주 바이브 코딩 프로젝트 소개 페이지입니다. 맛집지도, 일정 관리, 포트폴리오 같은 예시 화면과 주차별 커리큘럼, FAQ, 지원 링크가 있습니다. 어두운 배경과 라임색 포인트의 힙한 코딩 동아리 홈페이지 느낌입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#EEF1F6; --surface:#FFFFFF; --ink:#101828; --muted:#566074; --line:#CBD2E0; --accent:#2F4BFF; --on-accent:#FFFFFF;
+  --bg:#F3F2EC;--surface:#FFFFFF;--ink:#0B0B0F;--muted:#5A5A66;--line:#D8D6CB;--pop:#5B3DF5;--pink:#FF5CAA;
+  --lime:#C6FF3D;--on-lime:#0B0B0F;
   --display:"Space Grotesk","Noto Sans KR",system-ui,sans-serif;
   --body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
-  color-scheme:light;
-  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#0E1320;--surface:#171E30;--ink:#EEF1F8;--muted:#9AA5BD;--line:#2B3550;--accent:#7C8DFF;--on-accent:#0E1320;color-scheme:dark}
-}
-:root[data-theme="dark"]{--bg:#0E1320;--surface:#171E30;--ink:#EEF1F8;--muted:#9AA5BD;--line:#2B3550;--accent:#7C8DFF;--on-accent:#0E1320;color-scheme:dark}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0B0F;--surface:#16161D;--ink:#F4F4F0;--muted:#A0A0AE;--line:#2A2A35;--pop:#C6FF3D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B0B0F;--surface:#16161D;--ink:#F4F4F0;--muted:#A0A0AE;--line:#2A2A35;--pop:#C6FF3D;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.7;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-family:var(--display);font-weight:700;letter-spacing:.02em;text-decoration:none;font-size:1.1rem}
-nav{display:flex;gap:18px;font-size:.9rem}
+.bar{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-family:var(--display);font-weight:700;text-decoration:none;font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.logo i{width:12px;height:12px;background:var(--lime);border:2px solid var(--ink);display:inline-block}
+nav{display:flex;align-items:center;gap:20px;font-size:.9rem}
 nav a{text-decoration:none;color:var(--muted)}
 nav a:hover{color:var(--ink)}
-main{max-width:1040px;margin:0 auto;padding:0 20px}
-.hero{padding:72px 0 64px}
-.hero p.lead{color:var(--muted);margin:0 0 28px;max-width:34ch}
-h1{font-family:var(--display);font-weight:700;margin:0 0 32px;line-height:.98;letter-spacing:-.03em;font-size:clamp(3rem,14vw,8.5rem)}
+@media(max-width:640px){nav a.hide{display:none}}
+.btn{display:inline-block;background:var(--lime);color:var(--on-lime)!important;font-weight:900;padding:12px 22px;border:2px solid var(--ink);border-radius:999px;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.sm{padding:7px 16px;box-shadow:3px 3px 0 var(--ink);font-size:.88rem}
+main{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{padding:64px 0 36px;position:relative}
+.tag{display:inline-block;font-family:var(--display);font-size:.8rem;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;margin-bottom:22px;background:var(--surface)}
+h1{font-family:var(--display);font-weight:700;margin:0 0 26px;line-height:.95;letter-spacing:-.04em;font-size:clamp(3.2rem,15vw,9rem)}
 h1 span{display:block}
-h1 span:nth-child(2){padding-left:.5em}
-h1 span:nth-child(3){padding-left:1em;color:var(--accent)}
-.btn{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:700;padding:14px 26px;border-radius:999px;text-decoration:none}
-.btn:hover{filter:brightness(1.08)}
-.note{color:var(--muted);font-size:.88rem;margin-top:14px}
-section{padding:56px 0;border-top:1px solid var(--line)}
-h2{font-family:var(--display);font-size:clamp(1.6rem,5vw,2.4rem);margin:0 0 20px;letter-spacing:-.02em;line-height:1.2}
-.about{display:grid;gap:28px}
-@media(min-width:760px){.about{grid-template-columns:1fr 1fr;gap:56px}}
-.about p{margin:0 0 14px;max-width:46ch}
-.facts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.facts li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.facts b{display:block;font-family:var(--display);font-size:1.25rem}
-.facts span{color:var(--muted);font-size:.92rem}
+h1 span:nth-child(2){padding-left:.45em}
+h1 span:nth-child(3){padding-left:.9em;color:var(--pop)}
+.lead{font-size:clamp(1.05rem,3.4vw,1.3rem);color:var(--muted);max-width:30ch;margin:0 0 28px}
+.lead b{color:var(--ink)}
+.sticker{position:absolute;right:0;top:70px;transform:rotate(9deg);background:var(--pink);color:#0B0B0F;font-weight:900;border:2px solid var(--ink);border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;font-size:.85rem;line-height:1.25;box-shadow:4px 4px 0 var(--ink)}
+@media(max-width:520px){.sticker{width:84px;height:84px;font-size:.7rem;top:20px}}
+.ticker{border-block:2px solid var(--ink);overflow:hidden;white-space:nowrap;background:var(--lime);color:var(--on-lime);margin:0 -20px}
+.ticker div{display:inline-block;padding:10px 0;font-family:var(--display);font-weight:700;animation:tick 28s linear infinite}
+.ticker span{margin:0 18px}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}html{scroll-behavior:auto}}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:40px 0}
+@media(min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stats b{display:block;font-family:var(--display);font-size:1.7rem;line-height:1.2}
+.stats span{color:var(--muted);font-size:.88rem}
+section{padding:60px 0;border-top:1px solid var(--line)}
+.eyebrow{font-family:var(--display);color:var(--pop);font-weight:700;font-size:.85rem;letter-spacing:.08em;margin:0 0 8px}
+h2{font-family:var(--display);font-size:clamp(1.8rem,6vw,3rem);margin:0 0 12px;letter-spacing:-.03em;line-height:1.15}
+.sub{color:var(--muted);margin:0 0 28px;max-width:52ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:inherit;font-weight:700;border:2px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--lime);color:var(--on-lime)}
+.demo{display:grid;gap:16px}
+@media(min-width:820px){.demo{grid-template-columns:5fr 7fr;align-items:start}}
+.chat{display:grid;gap:10px}
+.bub{padding:12px 16px;border-radius:18px;max-width:92%;font-size:.95rem}
+.bub.me{background:var(--ink);color:var(--bg);border-bottom-right-radius:4px;justify-self:end}
+.bub.ai{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.bub small{display:block;opacity:.65;font-size:.72rem;margin-bottom:2px}
+.frame{border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:6px 6px 0 var(--ink)}
+.chrome{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:2px solid var(--ink);background:var(--bg)}
+.chrome i{width:10px;height:10px;border-radius:50%;background:var(--pink)}
+.chrome i:nth-child(2){background:var(--lime)}
+.chrome i:nth-child(3){background:var(--pop)}
+.chrome em{margin-left:8px;font-style:normal;font-size:.75rem;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:1px 12px}
+.screen{padding:16px;min-height:300px}
+.screen[hidden]{display:none}
+.hint{font-size:.78rem;color:var(--muted);margin:10px 4px 0}
+.map{position:relative;height:170px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/28px 28px,var(--bg);margin-bottom:12px}
+.pin{position:absolute;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--pink);border:2px solid var(--ink)}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rows li{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:.92rem}
+.rows li span{color:var(--muted);font-size:.8rem}
+.todo button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;width:100%}
+.todo li{padding:0}.todo button{padding:10px 12px;border-radius:12px}
+.box{width:20px;height:20px;border:2px solid var(--ink);border-radius:6px;flex:none;display:grid;place-items:center;font-size:.8rem;font-weight:900}
+.done .box{background:var(--lime);color:var(--on-lime)}
+.done .t{text-decoration:line-through;color:var(--muted)}
+.dd{display:inline-block;background:var(--pink);color:#0B0B0F;font-family:var(--display);font-weight:700;border:2px solid var(--ink);border-radius:10px;padding:2px 10px;margin-bottom:12px}
+.me2{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.av{width:56px;height:56px;border-radius:50%;background:var(--lime);color:var(--on-lime);border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:1.3rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 0}
+.chips span{font-size:.75rem;border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.proj div{border:1px solid var(--line);border-radius:12px;padding:30px 12px 12px;font-size:.85rem;font-weight:700;background:linear-gradient(135deg,var(--lime) 0 28%,transparent 28%)}
+.proj div+div{background:linear-gradient(135deg,var(--pink) 0 28%,transparent 28%)}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.steps li{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:18px 20px}
-.steps li:nth-child(2){margin-left:min(6vw,40px)}
-.steps li:nth-child(3){margin-left:min(12vw,80px)}
-.steps li:nth-child(4){margin-left:min(18vw,120px)}
-.steps h3{margin:0 0 4px;font-family:var(--display);font-size:1.15rem}
+.steps li{background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--lime);border-radius:16px;padding:18px 20px;display:grid;gap:4px}
+.steps li:nth-child(2){margin-left:min(6vw,44px)}
+.steps li:nth-child(3){margin-left:min(12vw,88px)}
+.steps li:nth-child(4){margin-left:min(18vw,132px)}
+.steps h3{margin:0;font-family:var(--display);font-size:1.2rem}
 .steps p{margin:0;color:var(--muted);font-size:.95rem}
+.out{display:inline-block;justify-self:start;margin-top:6px;font-size:.78rem;font-weight:700;background:var(--ink);color:var(--bg);border-radius:999px;padding:1px 12px}
+.three{display:grid;gap:14px}
+@media(min-width:760px){.three{grid-template-columns:repeat(3,1fr)}}
+.three div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.three b{font-family:var(--display);font-size:1.6rem;display:block;color:var(--pop)}
+.three p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-family:var(--display);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--muted);max-width:60ch}
 .cta{text-align:left}
-.cta h2{font-size:clamp(2rem,8vw,4.5rem);line-height:1.05}
-footer{max-width:1040px;margin:0 auto;padding:28px 20px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.cta h2{font-size:clamp(2.2rem,9vw,5rem);line-height:1.02}
+.note{color:var(--muted);font-size:.88rem;margin-top:16px}
+footer{max-width:1080px;margin:0 auto;padding:26px 20px 44px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 </style>
 </head>
 <body>
 <header>
   <div class="bar">
-    <a class="logo" href="#top">STEP_A</a>
+    <a class="logo" href="#top"><i></i>STEP_A</a>
     <nav aria-label="주요 메뉴">
-      <a href="#about">소개</a>
-      <a href="#program">프로그램</a>
-      <a href="#apply">지원</a>
+      <a class="hide" href="#make">만들 수 있는 것</a>
+      <a class="hide" href="#program">커리큘럼</a>
+      <a class="hide" href="#faq">FAQ</a>
+      <a class="btn sm" href="https://forms.gle/TkHRdSTmF7WTH9a38" target="_blank" rel="noopener noreferrer">지원하기</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
   <div class="hero">
-    <h1 aria-label="STEP A. 첫 걸음을 내딛다"><span>STEP</span><span>BY</span><span>STEP_A</span></h1>
-    <p class="lead">AI와 함께 내 아이디어를 웹서비스로 완성하는 4주 프로젝트. 시작은 A부터입니다.</p>
-    <a class="btn" href="https://forms.gle/TkHRdSTmF7WTH9a38" target="_blank" rel="noopener noreferrer">지원하기</a>
+    <span class="tag">AI 바이브 코딩 · 4주 프로젝트</span>
+    <h1 aria-label="STEP BY STEP_A"><span>STEP</span><span>BY</span><span>STEP_A</span></h1>
+    <p class="lead"><b>말로 만들고, 링크로 보여주기.</b> 코딩은 몰라도 괜찮아요. 아이디어만 가져오세요.</p>
+    <a class="btn" href="https://forms.gle/TkHRdSTmF7WTH9a38" target="_blank" rel="noopener noreferrer">지원하기 →</a>
+    <div class="sticker" aria-hidden="true">초보<br>환영!</div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div><span>맛집지도</span>✦<span>일정 관리</span>✦<span>포트폴리오</span>✦<span>미니게임</span>✦<span>팬페이지</span>✦<span>스터디 타이머</span>✦<span>맛집지도</span>✦<span>일정 관리</span>✦<span>포트폴리오</span>✦<span>미니게임</span>✦<span>팬페이지</span>✦<span>스터디 타이머</span>✦</div></div>
+
+  <div class="stats">
+    <div><b>4주</b><span>짧고 분명한 일정</span></div>
+    <div><b>1인 1서비스</b><span>내 아이디어, 내 결과물</span></div>
+    <div><b>0줄</b><span>시작할 때 필요한 코딩 경험</span></div>
+    <div><b>링크 1개</b><span>마지막 주에 받는 결과물</span></div>
   </div>
 
-  <section id="about">
-    <div class="about">
-      <div>
-        <h2>코딩 경험이 없어도 시작할 수 있습니다</h2>
-        <p>STEP_A는 아이디어만 있는 사람이 AI 바이브 코딩으로 직접 웹서비스를 만들고 공개하는 4주 프로젝트입니다.</p>
-        <p>매주 한 단계씩 나아가고, 마지막 주에는 실제 주소가 있는 내 서비스를 갖게 됩니다.</p>
+  <section id="make">
+    <p class="eyebrow">WHAT YOU CAN MAKE</p>
+    <h2>이런 것도, 말로 만들어요</h2>
+    <p class="sub">AI에게 하고 싶은 말을 적으면 화면이 나와요. 아래 예시를 눌러 어떻게 만들어지는지 구경해 보세요.</p>
+    <div class="tabs" role="tablist" aria-label="만들 수 있는 예시">
+      <button role="tab" aria-selected="true" data-i="0">📍 맛집지도</button>
+      <button role="tab" aria-selected="false" data-i="1">✅ 나의 일정 관리</button>
+      <button role="tab" aria-selected="false" data-i="2">🧑‍🎨 개인 포트폴리오</button>
+    </div>
+    <div class="demo">
+      <div class="chat" aria-live="polite">
+        <div class="bub me"><small>나</small><span id="q"></span></div>
+        <div class="bub ai"><small>AI</small><span id="a"></span></div>
       </div>
-      <ul class="facts">
-        <li><b>4주</b><span>한 단계씩 쌓아가는 짧고 분명한 일정</span></li>
-        <li><b>1인 1서비스</b><span>각자의 아이디어로 각자의 결과물을 만듭니다</span></li>
-        <li><b>AI와 함께</b><span>코드는 AI와 쓰고, 방향은 내가 정합니다</span></li>
-      </ul>
+      <div>
+        <div class="frame">
+          <div class="chrome"><i></i><i></i><i></i><em id="url"></em></div>
+          <div class="screen" id="s0" role="tabpanel">
+            <div class="map"><span class="pin" style="left:18%;top:30%"></span><span class="pin" style="left:52%;top:52%"></span><span class="pin" style="left:76%;top:22%"></span></div>
+            <ul class="rows"><li>골목 돈카츠 <span>★ 4.8 · 바삭함 인정</span></li><li>달달 베이커리 <span>★ 4.5 · 소금빵 필수</span></li><li>할머니 떡볶이 <span>★ 4.7 · 줄 서는 곳</span></li></ul>
+          </div>
+          <div class="screen" id="s1" role="tabpanel" hidden>
+            <span class="dd">수행평가 D-3</span>
+            <ul class="rows todo">
+              <li><button><span class="box"></span><span class="t">영어 발표 대본 쓰기</span></button></li>
+              <li class="done"><button><span class="box">✓</span><span class="t">수학 문제집 2단원</span></button></li>
+              <li><button><span class="box"></span><span class="t">동아리 회의 준비</span></button></li>
+              <li><button><span class="box"></span><span class="t">운동 30분</span></button></li>
+            </ul>
+          </div>
+          <div class="screen" id="s2" role="tabpanel" hidden>
+            <div class="me2"><div class="av">하</div><div><b>김하늘</b><div class="chips"><span>디자인</span><span>사진</span><span>AI 입문</span></div></div></div>
+            <div class="proj"><div>우리 학교 맛집지도</div><div>나의 하루 기록장</div></div>
+          </div>
+        </div>
+        <p class="hint">※ 예시 화면이에요. 실제 결과물은 사람마다 모두 달라요.</p>
+      </div>
     </div>
   </section>
 
   <section id="program">
+    <p class="eyebrow">CURRICULUM</p>
     <h2>4주, 네 번의 계단</h2>
+    <p class="sub">한 주에 한 단계씩. 매주 눈에 보이는 결과물이 남아요.</p>
     <ol class="steps">
-      <li><h3>1주차 · 아이디어 정하기</h3><p>만들고 싶은 서비스를 한 문장으로 정리하고 핵심 기능을 고릅니다.</p></li>
-      <li><h3>2주차 · 화면 만들기</h3><p>AI에게 요청해 첫 화면과 주요 페이지를 만들어 봅니다.</p></li>
-      <li><h3>3주차 · 기능 붙이기</h3><p>입력, 저장, 목록처럼 서비스가 실제로 동작하는 기능을 더합니다.</p></li>
-      <li><h3>4주차 · 공개하기</h3><p>다듬고 배포해서 링크 하나로 누구에게나 보여줍니다.</p></li>
+      <li><h3>1주차 · 아이디어 꺼내기</h3><p>AI 도구 세팅, 만들고 싶은 서비스를 한 문장으로 정리하고 핵심 기능을 고릅니다.</p><span class="out">결과물 · 기획 한 장</span></li>
+      <li><h3>2주차 · 화면 만들기</h3><p>AI에게 요청해 첫 화면과 주요 페이지를 만들고, 마음에 들 때까지 말로 고칩니다.</p><span class="out">결과물 · 첫 화면</span></li>
+      <li><h3>3주차 · 기능 붙이기</h3><p>입력, 저장, 목록처럼 서비스가 실제로 동작하는 기능을 더하고 서로 피드백합니다.</p><span class="out">결과물 · 동작하는 버전</span></li>
+      <li><h3>4주차 · 공개하기</h3><p>다듬고 배포해서 링크 하나로 누구에게나 보여줍니다. 포트폴리오로도 남겨요.</p><span class="out">결과물 · 내 서비스 링크</span></li>
     </ol>
   </section>
 
+  <section id="why">
+    <p class="eyebrow">MAKE · LEARN · LAUNCH</p>
+    <h2>끝까지 가게 만드는 세 가지</h2>
+    <div class="three">
+      <div><b>Make</b><p>설명 듣기만 하는 수업이 아니에요. 첫 주부터 바로 손으로 만듭니다.</p></div>
+      <div><b>Learn</b><p>막히는 순간이 배우는 순간. AI에게 묻는 법과 서로 도와주는 법을 익혀요.</p></div>
+      <div><b>Launch</b><p>혼자 보고 끝내지 않고, 실제 주소가 있는 서비스로 공개합니다.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <p class="eyebrow">FAQ</p>
+    <h2>자주 묻는 질문</h2>
+    <details><summary>코딩을 하나도 몰라도 되나요?</summary><p>네. 문법을 외우는 대신 AI와 대화하며 만들어요. 만들고 싶은 게 있다는 것만 있으면 충분합니다.</p></details>
+    <details><summary>어떤 AI 도구를 쓰나요?</summary><p>ChatGPT, Claude, Gemini 같은 AI 도구를 활용합니다. 자세한 세팅은 첫 주차에 함께 해요.</p></details>
+    <details><summary>뭘 만들어야 할지 아직 모르겠어요.</summary><p>괜찮아요. 1주차에 아이디어를 함께 꺼냅니다. 맛집지도, 일정 관리, 포트폴리오처럼 작게 시작해도 좋아요.</p></details>
+    <details><summary>지원하면 어떻게 되나요?</summary><p>지원서를 확인한 뒤 개별 연락으로 일정과 진행 방식을 안내드립니다.</p></details>
+  </section>
+
   <section id="apply" class="cta">
-    <h2>더 미루면 또 다음 방학입니다.</h2>
-    <a class="btn" href="https://forms.gle/TkHRdSTmF7WTH9a38" target="_blank" rel="noopener noreferrer" id="applyBtn">지원하기</a>
+    <p class="eyebrow">APPLY</p>
+    <h2>더 미루면<br>또 다음 방학입니다.</h2>
+    <a class="btn" id="applyBtn" href="https://forms.gle/TkHRdSTmF7WTH9a38" target="_blank" rel="noopener noreferrer">지금 지원하기 →</a>
     <p class="note">지원서 확인 후 개별 연락을 통해 활동 일정을 안내드립니다.</p>
   </section>
 </main>
 
-<footer>
-  <span>STEP_A</span>
-  <span>Make · Learn · Launch</span>
-</footer>
+<footer><span>STEP_A</span><span>Make · Learn · Launch</span></footer>
+
+<script>
+var D=[
+ {q:"학교 근처 맛집을 지도에 핀으로 찍고, 별점이랑 한줄평을 남길 수 있게 만들어줘",a:"완성했어요! 지도 화면과 후기 목록을 만들었어요. 다음엔 후기 입력창을 붙일까요?",u:"my-map.app"},
+ {q:"오늘 할 일을 체크하고, 수행평가 D-day를 보여주는 일정 관리 페이지 만들어줘",a:"체크리스트와 D-day 배지를 넣었어요. 항목을 눌러서 완료 표시를 해보세요!",u:"my-day.app"},
+ {q:"내 프로젝트와 소개를 보여주는 포트폴리오 사이트 만들어줘. 포인트 컬러는 라임으로",a:"프로필과 프로젝트 카드로 구성했어요. 링크를 공유하면 누구나 볼 수 있어요.",u:"hello-haneul.app"}
+];
+var tabs=document.querySelectorAll('.tabs button');
+function show(i){
+  tabs.forEach(function(b,k){b.setAttribute('aria-selected',k==i)});
+  for(var k=0;k<3;k++){document.getElementById('s'+k).hidden=(k!=i)}
+  document.getElementById('q').textContent=D[i].q;
+  document.getElementById('a').textContent=D[i].a;
+  document.getElementById('url').textContent=D[i].u;
+}
+tabs.forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.i)})});
+document.querySelectorAll('.todo li').forEach(function(li){
+  li.querySelector('button').addEventListener('click',function(){
+    li.classList.toggle('done');
+    li.querySelector('.box').textContent=li.classList.contains('done')?'✓':'';
+  });
+});
+show(0);
+</script>
 </body>
 </html>
